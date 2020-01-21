@@ -1,0 +1,95 @@
+* Links
+  - [[https://www.tei-c.org/release/doc/tei-p5-doc/en/html/HD.html][The TEI Header (from the P5 Guidelines)]]
+  - [[https://tei-c.org/Vault/P5/3.0.0/doc/tei-p5-doc/en/html/TS.html#HD32][Documenting the Source of Transcribed Speech]]
+  - [[https://tei-c.org/extra/teiinlibraries/4.0.0/bptl-driver.html#index.xml-body.1_div.4_div.1_div.3][The TEI Header and MARC]]
+
+* Notes & Considerations
+** metadata about the interview vs metadata about the transcription
+   We are concerned with four groups of metadata:
+   - metadata about the interview
+   - metadata about the primary source (the recording)
+   - metadata about the initial transcription
+   - metadata about the encoding of the transcription
+
+* Mappings
+** <fileDesc>
+*** <titleStmt>
+**** <title>
+     [required]
+
+     Include name of person interviewed and date of interview.
+
+     - related MARC field :: marc245a
+
+** <publicationStmt>
+    [required]
+
+** <sourceDesc>
+*** <recordingStmt>
+    Provide information about the recording of the interview, if
+    available.  Use the detailed elements if you can; otherwise
+    provide a concise prose description in a <p> element.
+**** <recording>
+***** @type
+      [required]
+      - audio | video
+***** @dur-iso
+      [required]
+      See [[https://www.digi.com/resources/documentation/digidocs/90001437-13/reference/r_iso_8601_duration_format.htm][info about the ISO 8601 duration format]]
+      - example :: P1H25M30S for an interview that lasted 1 hour, 25
+                   minutes, 30 seconds.
+
+      Note that the ISO 8601 duration format doesn't require that the
+      duration be expressed down to the second
+
+***** <date>
+      [required]
+
+** core
+
+*** <add>
+    Use to encode glosses, expansions, or other words or phrases added
+    by a transcriber.
+
+* Level 1
+** <fileDesc>
+*** <titleStmt>
+**** <title>
+     [required]
+
+     Include name of person interviewed and date of interview.
+
+     - related MARC field :: marc245a
+
+*** <publicationStmt>
+    Its function is to name the agency by which a resource is made
+    available (for example, a publisher or distributor) and to supply
+    any additional information about the way in which it is made
+    available such as licensing conditions, identifying numbers, etc.
+
+    At Level 1, the <publicationStmt> is unstructured: a simple prose
+    description, most likely a boilerplate statement.
+** <encodingDesc>
+   It specifies the methods and editorial principles which governed
+   the transcription or encoding of the text in hand and may also
+   include sets of coded definitions used by other components of the
+   header. Though not formally required, its use is highly
+   recommended.
+
+   At level 1, the important thing is to document prior versions of
+   the interview transcription.
+** <profileDesc>
+*** <participDesc>
+    Contains <person> elements with xml:ids derived from the labels in
+    the original transcription.
+
+* Workflow Considerations
+  What can be entirely automated from the Word file and boilerplate?
+
+  What handwork is required to bring the auto-generated file up to
+  compliance?
+
+  - assign roles to the participants (who is the interviewer, who the
+    narrator).  Add <persName> to th <person> element.
+
+  - fill out <sourceDesc> information recording information
